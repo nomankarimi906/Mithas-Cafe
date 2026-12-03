@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mithas Cafe - Owner Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7A1F3D;--saffron:#F2A71B;--bg:#FBF7F8;--card:#fff;--ink:#2A1620;--mute:#80707A;--line:#EADDE2;--ok:#2E8B57;--bad:#C0392B}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1015;--card:#26171E;--ink:#F6EAEF;--mute:#B09AA5;--line:#3A2630}}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.shell{display:flex;height:100%}
+nav{width:200px;background:var(--maroon);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:6px;flex:none}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:800 20px Fraunces,Georgia,serif}
+nav button{color:#fff;text-align:left;padding:11px 12px;border-radius:12px;opacity:.8}nav button.on{background:rgba(255,255,255,.16);opacity:1;font-weight:700}
+.bdg{background:var(--saffron);color:#3A1A00;border-radius:9px;padding:0 7px;font-size:12px;font-weight:700;margin-left:4px}
+main{flex:1;overflow-y:auto;padding:20px 24px 40px}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.hd h1{font:800 26px Fraunces,Georgia,serif}.sp{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{background:var(--maroon);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700}.btn.gold{background:var(--saffron);color:#3A1A00}.btn.out{background:var(--card);border:1px solid var(--line);color:var(--ink)}.btn.w{width:100%}
+.sw{display:flex;align-items:center;gap:8px;font-weight:700}.tg{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.tg.on{background:var(--ok)}.tg.on::after{left:21px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.col h3{margin-bottom:8px;font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.card.fx{border:2px solid var(--saffron)}
+.oh{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.tag{background:var(--maroon);color:#fff;border-radius:8px;padding:2px 9px;font-size:12px}
+.it{display:flex;justify-content:space-between;color:var(--mute)}.mt{display:flex;justify-content:space-between;margin:8px 0 10px;font-weight:700}.note{background:var(--bg);border-radius:8px;padding:6px 8px;margin-top:6px}
+.empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stats .card{margin:0}.stats b{display:block;font:800 22px Fraunces,Georgia,serif}.stats span{color:var(--mute)}
+.br{display:flex;align-items:center;gap:10px;margin:8px 0}.br i{display:block;height:12px;border-radius:6px;background:var(--saffron)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.off{opacity:.55}
+.emo{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:24px;overflow:hidden;flex:none}.emo img{width:100%;height:100%;object-fit:cover}
+.grow{flex:1;min-width:0}.mute{color:var(--mute)}.link{color:var(--maroon);font-weight:700;padding:6px}@media (prefers-color-scheme:dark){.link{color:var(--saffron)}}
+.mask{position:fixed;inset:0;background:rgba(20,5,12,.55);display:grid;place-items:center;padding:16px;z-index:5}
+.mdl{background:var(--card);border-radius:18px;padding:20px;width:100%;max-width:420px}.mdl h2{margin-bottom:10px;font:800 22px Fraunces,Georgia,serif}
+.mdl label{display:block;font-weight:700;margin:10px 0 4px}.mdl input,.mdl select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+.login{max-width:360px;margin:12vh auto;padding:24px}.login h1{font:800 28px Fraunces,Georgia,serif;margin:10px 0 14px}.login input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.err{background:var(--bad);color:#fff;border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700}.closed{border-color:var(--bad)}
+@media (max-width:760px){.shell{flex-direction:column-reverse}nav{width:100%;flex-direction:row;padding:6px;overflow-x:auto}.logo{display:none}nav button{flex:1;text-align:center;white-space:nowrap}main{padding:14px}.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient('https://rgzwxmqrxahabmgsgrnz.supabase.co','sb_publishable_ccLrmY0QSPKOxFODw_2dnw_AKF0yr5v');
+const CATS=[['Khana','🍛'],['Chai & Drinks','☕'],['Snacks','🥟'],['Dry Fruits','🥜'],['Toffees','🍬'],['Cigarettes','🚬']];
+const emo=c=>(CATS.find(x=>x[0]==c)||[0,'🍽️'])[1];
+const LOGO=`<svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Mithas logo"><circle cx="32" cy="32" r="32" fill="#F2A71B"/><path d="M14 40h30v4a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#7A1F3D"/><path d="M44 42h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#7A1F3D" stroke-width="3"/><path d="M19 36V16l7 11 7-11v20" fill="none" stroke="#7A1F3D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="14" r="4" fill="#7A1F3D"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
+const S={user:null,tab:'orders',orders:[],menu:[],open:true,modal:null,flash:null,err:'',busy:false};
+const NEXT={new:['prep','Accept karein'],prep:['way','Taiyar, rider ko dein'],way:['done','Pohnch gaya']};
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+async function login(){S.busy=true;S.err='';draw();const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});S.busy=false;if(error){S.err='Email ya password galat hai.';draw();return}await enter()}
+async function enter(){const {data:st}=await sb.from('staff').select('user_id').maybeSingle();if(!st){await sb.auth.signOut();S.user=null;S.err='Is account ko owner access nahi mila.';draw();return}
+  const {data:u}=await sb.auth.getUser();S.user=u.user;await Promise.all([loadOrders(),loadMenu(),loadSettings()]);draw();subscribe()}
+async function logout(){await sb.auth.signOut();S.user=null;draw()}
+async function loadOrders(){const since=new Date(Date.now()-48*3600e3).toISOString();const {data}=await sb.from('orders').select('*, order_items(*)').gte('created_at',since).order('created_at',{ascending:false});S.orders=data||[]}
+async function loadMenu(){const {data}=await sb.from('menu_items').select('*').order('category').order('sort').order('id');S.menu=data||[]}
+async function loadSettings(){const {data}=await sb.from('cafe_settings').select('is_open').eq('id',1).single();if(data)S.open=data.is_open}
+let ch;function subscribe(){if(ch)return;ch=sb.channel('adm')
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'orders'},async p=>{beep();S.flash=p.new.id;S.tab='orders';await loadOrders();if(!S.modal)draw()})
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},async()=>{await loadOrders();if(!S.modal)draw()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},async()=>{await loadMenu();if(!S.modal)draw()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'cafe_settings'},async()=>{await loadSettings();if(!S.modal)draw()}).subscribe()}
+async function adv(id){const o=S.orders.find(x=>x.id==id);S.flash=null;const {error}=await sb.from('orders').update({status:NEXT[o.status][0]}).eq('id',id);if(error)alert(error.message);await loadOrders();draw()}
+async function cancel(id){if(!confirm('Ye order cancel karein?'))return;await sb.from('orders').update({status:'cancelled'}).eq('id',id);await loadOrders();draw()}
+async function tgl(id){const m=S.menu.find(x=>x.id==id);await sb.from('menu_items').update({available:!m.available}).eq('id',id);await loadMenu();draw()}
+async function del(id){if(!confirm('Item hamesha ke liye delete karein?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error)alert(error.message);await loadMenu();draw()}
+async function toggleOpen(){S.open=!S.open;draw();const {error}=await sb.from('cafe_settings').update({is_open:S.open}).eq('id',1);if(error){alert(error.message);await loadSettings();draw()}}
+function edit(id){S.modal=id?{...S.menu.find(x=>x.id==id)}:{id:0,name:'',category:'Khana',price:'',description:'',image_url:null};draw()}
+async function save(){const m=S.modal,name=f1.value.trim(),price=+f3.value;if(!name||!(price>0)){alert('Naam aur price zaroor likhein.');return}
+ let url=m.image_url;const f=f5.files[0];
+ if(f){const path=Date.now()+'-'+f.name.replace(/[^a-z0-9.]/gi,'_');const up=await sb.storage.from('menu-images').upload(path,f,{contentType:f.type});if(up.error){alert('Photo upload nahi hui: '+up.error.message);return}url=sb.storage.from('menu-images').getPublicUrl(path).data.publicUrl}
+ const row={name,category:f2.value,price,description:f4.value,image_url:url};
+ const r=m.id?await sb.from('menu_items').update(row).eq('id',m.id):await sb.from('menu_items').insert(row);
+ if(r.error){alert(r.error.message);return}S.modal=null;await loadMenu();draw()}
+const oc=o=>`<div class="card ${S.flash==o.id?'fx':''}"><div class="oh"><span>${esc(o.code)}</span><span class="tag">Floor ${o.floor}</span></div><b>${esc(o.room)||'(office ka naam nahi likha)'}</b>${(o.order_items||[]).map(i=>`<div class="it"><span>${i.qty} x ${esc(i.item_name)}</span><span>${rs(i.qty*i.unit_price)}</span></div>`).join('')}${o.note?`<div class="note">Hidayat: ${esc(o.note)}</div>`:''}<div class="mt"><span>${esc(o.payment)}</span><span>${rs(o.total)}</span></div>${NEXT[o.status]?`<button class="btn w ${o.status=='new'?'gold':''}" onclick="adv(${o.id})">${NEXT[o.status][1]}</button>${o.status=='new'?`<button class="link" onclick="cancel(${o.id})">Cancel</button>`:''}`:''}</div>`;
+const col=(t,s)=>{const l=S.orders.filter(o=>o.status==s);return `<div class="col"><h3>${t} (${l.length})</h3>${l.map(oc).join('')||'<div class="empty">Koi order nahi</div>'}</div>`};
+const T={orders:()=>`<div class="cols">${col('Naye orders','new')}${col('Taiyar ho rahe','prep')}${col('Raste mein','way')}</div>`,
+menu:()=>CATS.map(c=>c[0]).concat([...new Set(S.menu.map(m=>m.category))].filter(c=>!CATS.some(x=>x[0]==c))).map(c=>{const l=S.menu.filter(m=>m.category==c);return l.length?`<div class="card"><h3 style="margin-bottom:4px">${emo(c)} ${esc(c)}</h3>${l.map(m=>`<div class="row ${m.available?'':'off'}"><div class="emo">${m.image_url?`<img src="${esc(m.image_url)}" alt="">`:emo(m.category)}</div><div class="grow"><b>${esc(m.name)}</b><div class="mute">${esc(m.description)} &middot; ${rs(m.price)}</div></div><button class="sw" onclick="tgl(${m.id})" aria-label="Maujood ya khatam"><span class="tg ${m.available?'on':''}"></span>${m.available?'Maujood':'Khatam'}</button><button class="link" onclick="edit(${m.id})">Edit</button><button class="link" style="color:var(--bad)" onclick="del(${m.id})">Delete</button></div>`).join('')}</div>`:''}).join(''),
+stats:()=>{const t0=new Date();t0.setHours(0,0,0,0);const d=S.orders.filter(o=>new Date(o.created_at)>=t0&&o.status!='cancelled'),by=p=>d.filter(o=>o.payment==p).reduce((a,o)=>a+o.total,0),cn={};
+ d.forEach(o=>(o.order_items||[]).forEach(i=>cn[i.item_name]=(cn[i.item_name]||0)+i.qty));const top=Object.entries(cn).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?top[0][1]:1;
+ return `<div class="stats"><div class="card"><b>${d.length}</b><span>Aaj ke orders</span></div><div class="card"><b>${rs(d.reduce((a,o)=>a+o.total,0))}</b><span>Kul bikri</span></div><div class="card"><b>${rs(by('Cash on Delivery'))}</b><span>Cash</span></div><div class="card"><b>${rs(by('Office account'))}</b><span>Office account</span></div></div><div class="card"><h3>Sab se zyada bikne wale items</h3>${top.map(t=>`<div class="br"><span style="width:150px">${esc(t[0])}</span><i style="width:${t[1]/mx*50}%"></i><b>${t[1]}</b></div>`).join('')||'<div class="empty">Abhi koi data nahi</div>'}</div><div class="card"><h3>Office accounts (mahine ke end par)</h3>${d.filter(o=>o.payment=='Office account').map(o=>`<div class="row"><div class="grow"><b>${esc(o.room)||'Office'}</b><div class="mute">Floor ${o.floor} &middot; ${esc(o.code)}</div></div><b>${rs(o.total)}</b></div>`).join('')||'<div class="empty">Koi baqaya nahi</div>'}</div>`}};
+const TITLE={orders:'Live orders',menu:'Menu manager',stats:'Aaj ka hisaab'};
+function draw(){const root=document.getElementById('root');
+ if(!S.user){root.innerHTML=`<div class="login">${LOGO}<h1>Mithas Owner Panel</h1>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="btn w" onclick="login()" ${S.busy?'disabled':''}>${S.busy?'Ruk jayein...':'Login karein'}</button></div>`;return}
+ const n=S.orders.filter(o=>o.status=='new').length;
+ root.innerHTML=`<div class="shell"><nav><div class="logo">${LOGO}Mithas</div>${[['orders','Orders'],['menu','Menu'],['stats','Hisaab']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';draw()">${t[1]}${t[0]=='orders'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('')}<button onclick="logout()" style="margin-top:auto">Logout</button></nav>
+ <main><div class="hd"><h1>${TITLE[S.tab]}</h1><div class="sp">${S.tab=='menu'?'<button class="btn gold" onclick="edit(0)">+ Naya item</button>':''}<button class="sw" onclick="toggleOpen()"><span class="tg ${S.open?'on':''}"></span>${S.open?'Cafe khula hai':'Cafe band hai'}</button></div></div>${S.open?'':'<div class="card closed">Cafe band hai. Customers naye order nahi de sakte.</div>'}${T[S.tab]()}</main></div>${S.modal?mdl():''}`}
+function mdl(){const m=S.modal;return `<div class="mask"><div class="mdl" role="dialog" aria-label="Item"><h2>${m.id?'Item edit karein':'Naya item'}</h2><label for="f1">Naam</label><input id="f1" value="${esc(m.name)}"><label for="f2">Category</label><select id="f2">${CATS.map(c=>c[0]).concat(CATS.some(c=>c[0]==m.category)?[]:[m.category]).map(c=>`<option ${c==m.category?'selected':''}>${esc(c)}</option>`).join('')}</select><label for="f3">Price (Rs.)</label><input id="f3" type="number" min="1" value="${m.price}"><label for="f4">Chhoti detail</label><input id="f4" value="${esc(m.description)}"><label for="f5">Photo (2 MB tak)</label><input id="f5" type="file" accept="image/jpeg,image/png,image/webp">${m.image_url?`<div class="emo" style="margin-top:8px"><img src="${esc(m.image_url)}" alt=""></div>`:''}<div class="acts"><button class="btn out" onclick="S.modal=null;draw()">Cancel</button><button class="btn" onclick="save()">Save karein</button></div></div></div>`}
+draw();
+sb.auth.getSession().then(({data})=>{if(data.session)enter()});
+</script>
+</body>
+</html>

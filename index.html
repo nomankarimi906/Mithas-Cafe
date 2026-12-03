@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7A1F3D">
+<title>Mithas Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7A1F3D;--saffron:#F2A71B;--bg:#FBF7F8;--card:#fff;--ink:#2A1620;--mute:#80707A;--line:#EADDE2;--ok:#2E8B57;--bad:#C0392B}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1015;--card:#26171E;--ink:#F6EAEF;--mute:#B09AA5;--line:#3A2630}}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;justify-content:center}
+h1,h2,h3,.fr{font-family:Fraunces,Georgia,serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.sc{flex:1;overflow-y:auto;padding:16px 18px 110px}
+.btn{background:var(--maroon);color:#fff;padding:14px;border-radius:14px;font-weight:700;width:100%}.btn.gold{background:var(--saffron);color:#3A1A00}.btn.out{background:var(--card);border:1px solid var(--line);color:var(--ink)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.splash{flex:1;background:var(--maroon);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center}
+.splash .fr{font-size:42px;font-weight:800}.splash .btn{margin-top:22px;max-width:300px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:12px}.brand b{font:800 22px Fraunces,Georgia,serif;color:var(--maroon)}
+@media (prefers-color-scheme:dark){.brand b,.back{color:var(--saffron)}}
+.loc{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 12px;font-weight:700;font-size:13px}
+.inp{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin:6px 0}
+.promo{background:var(--maroon);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}.promo h3{font-size:19px;line-height:1.2}.promo i{font-size:40px;font-style:normal}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.chip{flex:none;padding:8px 13px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.chip.on{background:var(--saffron);border-color:var(--saffron);color:#3A1A00;font-weight:700}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.emo{width:56px;height:56px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:28px;overflow:hidden;flex:none}.emo img{width:100%;height:100%;object-fit:cover}
+.grow{flex:1;min-width:0}.mute{color:var(--mute)}.pr{text-align:right;flex:none}
+.add{background:var(--maroon);color:#fff;border-radius:9px;padding:5px 14px;font-weight:700;margin-top:3px}
+.qty{display:inline-flex;align-items:center;gap:9px;margin-top:3px}.qty button{width:30px;height:30px;border-radius:9px;background:var(--saffron);color:#3A1A00;font-weight:700}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.floors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fl{padding:12px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700}.fl.on{background:var(--maroon);color:#fff}
+.lbl{font-weight:700;margin:14px 0 6px}.rw{display:flex;justify-content:space-between;padding:4px 0}.rw.t{font-weight:800;font-size:17px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.pay{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:7px}.pay.on{border:2px solid var(--maroon)}
+.st{display:flex;gap:13px;padding-bottom:22px;position:relative;color:var(--mute)}.st:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--line);flex:none;display:grid;place-items:center;font-size:12px;color:#fff}.st.done{color:var(--ink)}.st.done .dot{background:var(--ok)}.st.now .dot{background:var(--saffron);animation:pl 1.2s infinite}
+@keyframes pl{50%{transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){.st.now .dot{animation:none}}
+.back{font-weight:700;color:var(--maroon);margin-bottom:8px}.closed,.err{background:var(--bad);color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL='https://rgzwxmqrxahabmgsgrnz.supabase.co',SB_KEY='sb_publishable_ccLrmY0QSPKOxFODw_2dnw_AKF0yr5v';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const EMO={'Khana':'🍛','Chai & Drinks':'☕','Snacks':'🥟','Dry Fruits':'🥜','Toffees':'🍬','Cigarettes':'🚬'};
+const LOGO=(s,bg,fg)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="Mithas Cafe logo"><circle cx="32" cy="32" r="32" fill="${bg}"/><path d="M14 40h30v4a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="${fg}"/><path d="M44 42h3a5 5 0 0 1 0 10h-4" fill="none" stroke="${fg}" stroke-width="3"/><path d="M19 36V16l7 11 7-11v20" fill="none" stroke="${fg}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="14" r="4" fill="${fg}"/></svg>`;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
+let M=[],OPEN=true,FEE=30;
+const C={screen:'splash',cat:null,q:'',floor:+ls.get('mc_floor')||null,room:ls.get('mc_room')||'',pay:'Cash on Delivery',note:'',cart:{},token:ls.get('mc_token'),order:null,busy:false,err:''};
+const cats=()=>[...new Set(M.map(m=>m.category))];
+const cl=()=>Object.entries(C.cart).map(([id,q])=>[M.find(m=>m.id==id),q]).filter(x=>x[0]);
+const sub=()=>cl().reduce((a,[m,q])=>a+m.price*q,0),cnt=()=>cl().reduce((a,x)=>a+x[1],0);
+const img=m=>m.image_url?`<img src="${esc(m.image_url)}" alt="">`:(EMO[m.category]||'🍽️');
+function chg(id,d){C.cart[id]=Math.max(0,(C.cart[id]||0)+d);if(!C.cart[id])delete C.cart[id];draw(1)}
+const ctl=id=>C.cart[id]?`<div class="qty"><button aria-label="Kam" onclick="chg(${id},-1)">-</button><b>${C.cart[id]}</b><button aria-label="Zyada" onclick="chg(${id},1)">+</button></div>`:`<button class="add" onclick="chg(${id},1)">Add</button>`;
+function go(s){C.screen=s;C.err='';draw()}
+async function load(){
+  const [a,b]=await Promise.all([sb.from('menu_items').select('*').eq('available',true).order('sort').order('id'),sb.from('cafe_settings').select('*').eq('id',1).single()]);
+  if(a.error){C.err='Menu load nahi hua. Internet check karein.'}else{M=a.data;C.err=''}
+  if(b.data){OPEN=b.data.is_open;FEE=b.data.delivery_fee}
+  if(!C.cat||!cats().includes(C.cat))C.cat=cats()[0]||null;
+  draw(1)}
+async function send(){
+  if(C.busy)return;C.busy=true;C.err='';draw(1);
+  const items=cl().map(([m,q])=>({id:m.id,qty:q}));
+  const {data,error}=await sb.rpc('place_order',{p_floor:C.floor,p_room:C.room,p_note:C.note,p_payment:C.pay,p_items:items});
+  C.busy=false;
+  if(error){C.err=error.message;await load();return}
+  C.token=data.token;ls.set('mc_token',data.token);C.cart={};C.note='';
+  C.order={code:data.code,status:'new',floor:C.floor,room:C.room,total:data.total};go('track')}
+async function poll(){
+  if(!C.token||(C.order&&['done','cancelled'].includes(C.order.status)))return;
+  const {data}=await sb.rpc('get_order_status',{p_token:C.token});
+  if(!data){C.token=null;ls.set('mc_token','');return}
+  const ch=!C.order||C.order.status!==data.status;C.order=data;
+  if(ch&&C.screen==='track')draw(1)}
+const V={
+splash:()=>`<div class="splash">${LOGO(120,'#F2A71B','#7A1F3D')}<div class="fr">Mithas Cafe</div><p style="opacity:.85">Chai, khana aur meetha. Seedha aapki floor par.</p><button class="btn gold" onclick="go(C.floor?'home':'floor')">Shuru karein</button>${C.token?`<button class="btn out" style="max-width:300px" onclick="go('track')">Mera order dekhein</button>`:''}</div>`,
+floor:()=>`<div class="sc"><div class="brand">${LOGO(38,'#F2A71B','#7A1F3D')}<b>Mithas Cafe</b></div><h2>Aap kis floor par hain?</h2><p class="mute">Order seedha aapke office tak aayega. Neeche utarne ki zarurat nahi.</p><div class="lbl">Floor</div><div class="floors">${[...Array(12)].map((_,i)=>`<button class="fl ${C.floor==i+1?'on':''}" onclick="C.floor=${i+1};ls.set('mc_floor',${i+1});draw(1)">${i+1}</button>`).join('')}</div><div class="lbl">Office / Room</div><input class="inp" placeholder="Jaise: Office 7, ABC Pvt Ltd" value="${esc(C.room)}" oninput="C.room=this.value;ls.set('mc_room',this.value)"></div><div class="bar"><button class="btn" ${C.floor?'':'disabled'} onclick="go('home')">Menu dekhein</button></div>`,
+home:()=>{const q=C.q.trim().toLowerCase(),l=M.filter(m=>q?m.name.toLowerCase().includes(q):m.category==C.cat);
+return `<div class="sc"><div class="brand">${LOGO(36,'#F2A71B','#7A1F3D')}<b>Mithas</b><button class="loc" onclick="go('floor')">Floor ${C.floor} ▾</button></div>${OPEN?'':'<div class="closed">Cafe abhi band hai. Order nahi ho sakta.</div>'}${C.err?`<div class="err">${esc(C.err)}</div>`:''}<input class="inp" placeholder="Biryani, chai, samosa..." value="${esc(C.q)}" oninput="C.q=this.value;draw(1)" aria-label="Search">${q?'':`<div class="promo"><div><h3>Office mein baithe,<br>khana mangwayen</h3><small>Delivery sirf ${rs(FEE)}</small></div><i>🛵</i></div>`}
+<div class="chips">${cats().map(c=>`<button class="chip ${C.cat==c&&!q?'on':''}" onclick="C.cat='${esc(c).replace(/'/g,'')}';C.q='';draw()">${EMO[c]||'🍽️'} ${esc(c)}</button>`).join('')}</div>
+${l.map(m=>`<div class="item"><div class="emo">${img(m)}</div><div class="grow"><b>${esc(m.name)}</b><div class="mute">${esc(m.description)}</div></div><div class="pr"><b>${rs(m.price)}</b><br>${ctl(m.id)}</div></div>`).join('')||'<p class="mute">Kuch maujood nahi mila.</p>'}</div>${cnt()?`<div class="bar"><button class="btn gold" onclick="go('cart')">Cart: ${cnt()} items &nbsp; ${rs(sub())}</button></div>`:''}`},
+cart:()=>`<div class="sc"><button class="back" onclick="go('home')">&lt; Menu</button><h2>Aapka order</h2>${cl().map(([m,q])=>`<div class="item"><div class="emo">${img(m)}</div><div class="grow"><b>${esc(m.name)}</b><div class="mute">${rs(m.price)}</div></div><div class="pr">${ctl(m.id)}</div></div>`).join('')||'<p class="mute">Cart khali hai.</p>'}
+<div class="lbl">Delivery: Floor ${C.floor}${C.room?', '+esc(C.room):''}</div><input class="inp" placeholder="Khaas hidayat (mirch kam, brand ka naam...)" value="${esc(C.note)}" oninput="C.note=this.value">
+<div class="lbl">Payment</div>${['Cash on Delivery','JazzCash / Easypaisa','Office account'].map(p=>`<button class="pay ${C.pay==p?'on':''}" onclick="C.pay='${p}';draw(1)">${C.pay==p?'●':'○'} ${p}</button>`).join('')}
+<div class="rw"><span>Subtotal</span><span>${rs(sub())}</span></div><div class="rw"><span>Delivery</span><span>${rs(FEE)}</span></div><div class="rw t"><span>Total</span><span>${rs(sub()+FEE)}</span></div>${C.err?`<div class="err">${esc(C.err)}</div>`:''}${OPEN?'':'<div class="closed">Cafe abhi band hai.</div>'}</div><div class="bar"><button class="btn gold" ${cnt()&&OPEN&&!C.busy?'':'disabled'} onclick="send()">${C.busy?'Bhej rahe hain...':'Order bhejein'}</button></div>`,
+track:()=>{const o=C.order;if(!o)return `<div class="sc"><h2>Order track karein</h2><p class="mute">Order ki maloomat load ho rahi hai...</p></div><div class="bar"><button class="btn out" onclick="go('home')">Menu par wapas</button></div>`;
+const st={new:0,prep:1,way:2,done:3}[o.status],N=['Order bhej diya','Cafe ne qubool kiya','Rider raste mein hai','Order pohnch gaya'],hint=['Cafe ke qubool karne ka intezar','Khana taiyar ho raha hai','Bas pohnchne wala hai',''][st];
+if(o.status==='cancelled')return `<div class="sc"><h2>Order cancel ho gaya</h2><p class="mute">${esc(o.code)}. Maazrat, cafe se rabta karein.</p></div><div class="bar"><button class="btn out" onclick="go('home')">Naya order</button></div>`;
+return `<div class="sc"><h2>${st==3?'Order pohnch gaya':'Order track karein'}</h2><p class="mute">${esc(o.code)} &middot; Floor ${o.floor}${o.room?', '+esc(o.room):''} &middot; ${rs(o.total)}</p>${st==3?'<div style="text-align:center;padding:16px 0"><div style="font-size:60px">✅</div><b>Shukriya! Nosh farmayein.</b></div>':`<p style="margin-top:8px"><b>${hint}</b></p>`}<div style="margin:18px 0">${N.map((n,i)=>`<div class="st ${i<st||st==3?'done':i==st?'now':''}"><div class="dot">${i<st||st==3?'✓':''}</div><b>${n}</b></div>`).join('')}</div></div><div class="bar"><button class="btn out" onclick="go('home')">Naya order</button></div>`}};
+function draw(k){const a=document.getElementById('app'),y=k&&a.querySelector('.sc')?.scrollTop;a.innerHTML=V[C.screen]();const s=a.querySelector('.sc');if(s&&y)s.scrollTop=y;const q=a.querySelector('input[aria-label=Search]');if(k&&C.q&&q){q.focus();q.setSelectionRange(C.q.length,C.q.length)}}
+draw();
+(async()=>{await load();await poll();if(C.token&&C.order&&!['done','cancelled'].includes(C.order.status)){C.screen='track';draw()}
+sb.channel('pub').on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},load).on('postgres_changes',{event:'*',schema:'public',table:'cafe_settings'},load).subscribe();
+setInterval(poll,4000)})();
+</script>
+</body>
+</html>
