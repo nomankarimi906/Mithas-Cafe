@@ -11,7 +11,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1B1015;--card:#26171E;--ink:#F6EAEF;--mute:#B09AA5;--line:#3A2630}}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button[disabled]{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 .shell{display:flex;height:100%}
 nav{width:200px;background:var(--maroon);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:6px;flex:none}
@@ -29,68 +29,115 @@ main{flex:1;overflow-y:auto;padding:20px 24px 40px}
 .empty{color:var(--mute);padding:14px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stats .card{margin:0}.stats b{display:block;font:800 22px Fraunces,Georgia,serif}.stats span{color:var(--mute)}
 .br{display:flex;align-items:center;gap:10px;margin:8px 0}.br i{display:block;height:12px;border-radius:6px;background:var(--saffron)}
-.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.off{opacity:.55}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.row:last-child{border:0}.off{opacity:.6}
 .emo{width:48px;height:48px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:24px;overflow:hidden;flex:none}.emo img{width:100%;height:100%;object-fit:cover}
-.grow{flex:1;min-width:0}.mute{color:var(--mute)}.link{color:var(--maroon);font-weight:700;padding:6px}@media (prefers-color-scheme:dark){.link{color:var(--saffron)}}
-.mask{position:fixed;inset:0;background:rgba(20,5,12,.55);display:grid;place-items:center;padding:16px;z-index:5}
-.mdl{background:var(--card);border-radius:18px;padding:20px;width:100%;max-width:420px}.mdl h2{margin-bottom:10px;font:800 22px Fraunces,Georgia,serif}
-.mdl label{display:block;font-weight:700;margin:10px 0 4px}.mdl input,.mdl select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+.grow{flex:1;min-width:140px}.mute{color:var(--mute)}.link{color:var(--maroon);font-weight:700;padding:6px}@media (prefers-color-scheme:dark){.link{color:var(--saffron)}}
+.pill{display:inline-block;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:700;margin-right:4px;background:var(--bg);border:1px solid var(--line)}.pill.o{background:var(--saffron);color:#3A1A00;border-color:var(--saffron)}
+.qb{font-size:18px;padding:4px 6px;border-radius:8px;filter:grayscale(1);opacity:.5}.qb.on{filter:none;opacity:1;background:var(--bg)}
+.in{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}.in.s{width:auto}
+.mask{position:fixed;inset:0;background:rgba(20,5,12,.55);display:grid;place-items:center;padding:12px;z-index:5}
+.mdl{background:var(--card);border-radius:18px;padding:20px;width:100%;max-width:440px;max-height:94vh;overflow-y:auto}.mdl h2{margin-bottom:6px;font:800 22px Fraunces,Georgia,serif}
+.mdl label{display:block;font-weight:700;margin:10px 0 4px}.mdl .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500!important;margin:8px 0!important}.chk input{width:auto}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ph div{position:relative}.ph img{width:70px;height:70px;object-fit:cover;border-radius:10px}.ph button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px}
+.hint{color:var(--mute);font-size:13px;margin:2px 0 10px}
 .login{max-width:360px;margin:12vh auto;padding:24px}.login h1{font:800 28px Fraunces,Georgia,serif;margin:10px 0 14px}.login input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
 .err{background:var(--bad);color:#fff;border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700}.closed{border-color:var(--bad)}
-@media (max-width:760px){.shell{flex-direction:column-reverse}nav{width:100%;flex-direction:row;padding:6px;overflow-x:auto}.logo{display:none}nav button{flex:1;text-align:center;white-space:nowrap}main{padding:14px}.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.shell{flex-direction:column-reverse}nav{width:100%;flex-direction:row;padding:6px;overflow-x:auto}.logo{display:none}nav button{flex:1;text-align:center;white-space:nowrap;padding:10px 8px}main{padding:14px}.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div id="root"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
+(function(){
+var urls=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
+function box(){return document.getElementById('app')||document.getElementById('root')}
+function fail(m){box().innerHTML='<div style="padding:24px;font-family:sans-serif"><h2>Page load nahi hua</h2><p>'+m+'</p><p>Internet check karke page dobara kholein.</p></div>'}
+function run(){var s=document.createElement('script');s.text=document.getElementById('main').textContent;document.body.appendChild(s)}
+function tryLoad(i){if(i>=urls.length){fail('Zaroori library load nahi hui.');return}var s=document.createElement('script');s.src=urls[i];s.onload=run;s.onerror=function(){tryLoad(i+1)};document.head.appendChild(s)}
+window.addEventListener('error',function(e){var b=box();if(b&&!b.innerHTML.trim())fail('Error: '+e.message)});
+tryLoad(0);
+})();
+</script>
+<script id="main" type="text/plain">
 const sb=supabase.createClient('https://rgzwxmqrxahabmgsgrnz.supabase.co','sb_publishable_ccLrmY0QSPKOxFODw_2dnw_AKF0yr5v');
-const CATS=[['Khana','🍛'],['Chai & Drinks','☕'],['Snacks','🥟'],['Dry Fruits','🥜'],['Toffees','🍬'],['Cigarettes','🚬']];
-const emo=c=>(CATS.find(x=>x[0]==c)||[0,'🍽️'])[1];
 const LOGO=`<svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Mithas logo"><circle cx="32" cy="32" r="32" fill="#F2A71B"/><path d="M14 40h30v4a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#7A1F3D"/><path d="M44 42h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#7A1F3D" stroke-width="3"/><path d="M19 36V16l7 11 7-11v20" fill="none" stroke="#7A1F3D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="14" r="4" fill="#7A1F3D"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
-const S={user:null,tab:'orders',orders:[],menu:[],open:true,modal:null,flash:null,err:'',busy:false};
+const S={user:null,tab:'orders',orders:[],menu:[],cats:[],set:{is_open:true,delivery_fee:30,floors:12,banner_title:'',banner_sub:''},modal:null,flash:null,err:'',busy:false,email:''};
 const NEXT={new:['prep','Accept karein'],prep:['way','Taiyar, rider ko dein'],way:['done','Pohnch gaya']};
+const catOf=id=>S.cats.find(c=>c.id==id)||{name:'?',emoji:'🍽️'};
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.35)}catch(e){}}
+function safeDraw(){const t=document.activeElement&&document.activeElement.tagName;if(!S.modal&&t!=='INPUT')draw()}
 async function login(){const email=em.value.trim(),password=pw.value;S.email=email;S.busy=true;S.err='';draw();const {error}=await sb.auth.signInWithPassword({email,password});S.busy=false;if(error){S.err='Email ya password galat hai.';draw();return}await enter()}
 async function enter(){const {data:st}=await sb.from('staff').select('user_id').maybeSingle();if(!st){await sb.auth.signOut();S.user=null;S.err='Is account ko owner access nahi mila.';draw();return}
-  const {data:u}=await sb.auth.getUser();S.user=u.user;await Promise.all([loadOrders(),loadMenu(),loadSettings()]);draw();subscribe()}
+  const {data:u}=await sb.auth.getUser();S.user=u.user;await Promise.all([loadOrders(),loadMenu(),loadCats(),loadSettings()]);draw();subscribe()}
 async function logout(){await sb.auth.signOut();S.user=null;draw()}
 async function loadOrders(){const since=new Date(Date.now()-48*3600e3).toISOString();const {data}=await sb.from('orders').select('*, order_items(*)').gte('created_at',since).order('created_at',{ascending:false});S.orders=data||[]}
-async function loadMenu(){const {data}=await sb.from('menu_items').select('*').order('category').order('sort').order('id');S.menu=data||[]}
-async function loadSettings(){const {data}=await sb.from('cafe_settings').select('is_open').eq('id',1).single();if(data)S.open=data.is_open}
+async function loadMenu(){const {data}=await sb.from('menu_items').select('*').order('sort').order('id');S.menu=data||[]}
+async function loadCats(){const {data}=await sb.from('categories').select('*').order('sort').order('id');S.cats=data||[]}
+async function loadSettings(){const {data}=await sb.from('cafe_settings').select('*').eq('id',1).single();if(data)S.set=data}
 let ch;function subscribe(){if(ch)return;ch=sb.channel('adm')
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'orders'},async p=>{beep();S.flash=p.new.id;S.tab='orders';await loadOrders();if(!S.modal)draw()})
- .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},async()=>{await loadOrders();if(!S.modal)draw()})
- .on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},async()=>{await loadMenu();if(!S.modal)draw()})
- .on('postgres_changes',{event:'*',schema:'public',table:'cafe_settings'},async()=>{await loadSettings();if(!S.modal)draw()}).subscribe()}
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},async()=>{await loadOrders();safeDraw()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},async()=>{await loadMenu();safeDraw()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'categories'},async()=>{await loadCats();safeDraw()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'cafe_settings'},async()=>{await loadSettings();safeDraw()}).subscribe()}
 async function adv(id){const o=S.orders.find(x=>x.id==id);S.flash=null;const {error}=await sb.from('orders').update({status:NEXT[o.status][0]}).eq('id',id);if(error)alert(error.message);await loadOrders();draw()}
 async function cancel(id){if(!confirm('Ye order cancel karein?'))return;await sb.from('orders').update({status:'cancelled'}).eq('id',id);await loadOrders();draw()}
-async function tgl(id){const m=S.menu.find(x=>x.id==id);await sb.from('menu_items').update({available:!m.available}).eq('id',id);await loadMenu();draw()}
+async function flag(id,f){const m=S.menu.find(x=>x.id==id);const {error}=await sb.from('menu_items').update({[f]:!m[f]}).eq('id',id);if(error)alert(error.message);await loadMenu();draw()}
 async function del(id){if(!confirm('Item hamesha ke liye delete karein?'))return;const {error}=await sb.from('menu_items').delete().eq('id',id);if(error)alert(error.message);await loadMenu();draw()}
-async function toggleOpen(){S.open=!S.open;draw();const {error}=await sb.from('cafe_settings').update({is_open:S.open}).eq('id',1);if(error){alert(error.message);await loadSettings();draw()}}
-function edit(id){S.modal=id?{...S.menu.find(x=>x.id==id)}:{id:0,name:'',category:'Khana',price:'',description:'',image_url:null};draw()}
-async function save(){const m=S.modal,name=f1.value.trim(),price=+f3.value;if(!name||!(price>0)){alert('Naam aur price zaroor likhein.');return}
- let url=m.image_url;const f=f5.files[0];
- if(f){const path=Date.now()+'-'+f.name.replace(/[^a-z0-9.]/gi,'_');const up=await sb.storage.from('menu-images').upload(path,f,{contentType:f.type});if(up.error){alert('Photo upload nahi hui: '+up.error.message);return}url=sb.storage.from('menu-images').getPublicUrl(path).data.publicUrl}
- const row={name,category:f2.value,price,description:f4.value,image_url:url};
+async function toggleOpen(){S.set.is_open=!S.set.is_open;draw();const {error}=await sb.from('cafe_settings').update({is_open:S.set.is_open}).eq('id',1);if(error){alert(error.message);await loadSettings();draw()}}
+/* item modal */
+function edit(id){S.modal=id?{...S.menu.find(x=>x.id==id),images:[...(S.menu.find(x=>x.id==id).images||[])]}:{id:0,name:'',category_id:S.cats[0]?S.cats[0].id:null,price:'',offer_price:null,offer_label:'',description:'',is_hot:false,is_special:false,images:[]};draw()}
+function rd(){const m=S.modal;m.name=f1.value;m.category_id=+f2.value;m.price=+f3.value;m.offer_price=f6.value?+f6.value:null;m.offer_label=f7.value;m.description=f4.value;m.is_hot=f8.checked;m.is_special=f9.checked}
+function rem(i){rd();S.modal.images.splice(i,1);draw()}
+async function upl(inp){rd();const files=[...inp.files];for(const f of files){if(f.size>2097152){alert(f.name+' 2 MB se bari hai.');continue}
+  const path=Date.now()+'-'+Math.random().toString(36).slice(2,6)+'-'+f.name.replace(/[^a-z0-9.]/gi,'_');const up=await sb.storage.from('menu-images').upload(path,f,{contentType:f.type});
+  if(up.error){alert('Photo upload nahi hui: '+up.error.message);continue}S.modal.images.push(sb.storage.from('menu-images').getPublicUrl(path).data.publicUrl)}draw()}
+async function save(){rd();const m=S.modal;if(!m.name.trim()||!(m.price>0)){alert('Naam aur price zaroor likhein.');return}
+ if(m.offer_price&&!(m.offer_price<m.price)){alert('Offer price asli price se kam hona chahiye.');return}
+ const row={name:m.name.trim(),category_id:m.category_id,price:m.price,offer_price:m.offer_price,offer_label:m.offer_label.trim(),description:m.description,is_hot:m.is_hot,is_special:m.is_special,images:m.images,image_url:m.images[0]||null};
  const r=m.id?await sb.from('menu_items').update(row).eq('id',m.id):await sb.from('menu_items').insert(row);
  if(r.error){alert(r.error.message);return}S.modal=null;await loadMenu();draw()}
+/* categories */
+async function catSet(id,f,v){if(f=='name'&&!v){alert('Naam khali nahi ho sakta.');await loadCats();draw();return}const {error}=await sb.from('categories').update({[f]:v}).eq('id',id);if(error)alert(error.code=='23505'?'Is naam ki category pehle se hai.':error.message);await loadCats();draw()}
+async function catMove(id,d){const i=S.cats.findIndex(c=>c.id==id),j=i+d;if(j<0||j>=S.cats.length)return;const a=S.cats[i],b=S.cats[j];
+ await Promise.all([sb.from('categories').update({sort:j*10}).eq('id',a.id),sb.from('categories').update({sort:i*10}).eq('id',b.id)]);await loadCats();draw()}
+async function catAdd(){const name=nn.value.trim();if(!name){alert('Category ka naam likhein.');return}const {error}=await sb.from('categories').insert({name,emoji:ne.value.trim()||'🍽️',sort:S.cats.length*10+10});if(error)alert(error.code=='23505'?'Is naam ki category pehle se hai.':error.message);await loadCats();draw()}
+async function catDel(id){if(!confirm('Ye category delete karein?'))return;const {error}=await sb.from('categories').delete().eq('id',id);if(error)alert(error.code=='23503'?'Is category mein abhi items hain. Pehle unhein doosri category mein bhejein ya delete karein.':error.message);await loadCats();draw()}
+async function saveSet(){const fee=+s1.value,fl=+s2.value;if(!(fee>=0)||!(fl>=1&&fl<=100)){alert('Delivery fee aur floors sahi likhein.');return}
+ const {error}=await sb.from('cafe_settings').update({delivery_fee:fee,floors:fl,banner_title:s3.value.trim(),banner_sub:s4.value.trim()}).eq('id',1);if(error){alert(error.message);return}await loadSettings();draw();alert('Save ho gaya. Customers ko foran nazar aayega.')}
 const oc=o=>`<div class="card ${S.flash==o.id?'fx':''}"><div class="oh"><span>${esc(o.code)}</span><span class="tag">Floor ${o.floor}</span></div><b>${esc(o.room)||'(office ka naam nahi likha)'}</b>${(o.order_items||[]).map(i=>`<div class="it"><span>${i.qty} x ${esc(i.item_name)}</span><span>${rs(i.qty*i.unit_price)}</span></div>`).join('')}${o.note?`<div class="note">Hidayat: ${esc(o.note)}</div>`:''}<div class="mt"><span>${esc(o.payment)}</span><span>${rs(o.total)}</span></div>${NEXT[o.status]?`<button class="btn w ${o.status=='new'?'gold':''}" onclick="adv(${o.id})">${NEXT[o.status][1]}</button>${o.status=='new'?`<button class="link" onclick="cancel(${o.id})">Cancel</button>`:''}`:''}</div>`;
 const col=(t,s)=>{const l=S.orders.filter(o=>o.status==s);return `<div class="col"><h3>${t} (${l.length})</h3>${l.map(oc).join('')||'<div class="empty">Koi order nahi</div>'}</div>`};
+const mi=m=>`<div class="row ${m.available?'':'off'}"><div class="emo">${(m.images&&m.images[0])||m.image_url?`<img src="${esc((m.images&&m.images[0])||m.image_url)}" alt="">`:esc(catOf(m.category_id).emoji)}</div><div class="grow"><b>${esc(m.name)}</b><div class="mute">${esc(m.description)} &middot; ${m.offer_price?`<b>${rs(m.offer_price)}</b> <s>${rs(m.price)}</s>`:rs(m.price)}</div>${m.offer_price?`<span class="pill o">${esc(m.offer_label||'Offer')}</span>`:''}${(m.images||[]).length>1?`<span class="pill">${m.images.length} photos</span>`:''}</div>
+<button class="qb ${m.is_hot?'on':''}" onclick="flag(${m.id},'is_hot')" title="Hot item" aria-label="Hot item switch">🔥</button><button class="qb ${m.is_special?'on':''}" onclick="flag(${m.id},'is_special')" title="Khaas item" aria-label="Khaas item switch">⭐</button>
+<button class="sw" onclick="flag(${m.id},'available')" aria-label="Maujood ya khatam"><span class="tg ${m.available?'on':''}"></span>${m.available?'Maujood':'Khatam'}</button><button class="link" onclick="edit(${m.id})">Edit</button><button class="link" style="color:var(--bad)" onclick="del(${m.id})">Delete</button></div>`;
+const catRow=(c,i,n)=>`<div class="row ${c.visible?'':'off'}"><input class="in s" style="width:60px;text-align:center;font-size:20px" value="${esc(c.emoji)}" maxlength="4" aria-label="Emoji" onchange="catSet(${c.id},'emoji',this.value.trim()||'🍽️')"><input class="in grow" value="${esc(c.name)}" maxlength="40" aria-label="Category ka naam" onchange="catSet(${c.id},'name',this.value.trim())"><span class="mute">${S.menu.filter(m=>m.category_id==c.id).length} items</span><button class="link" onclick="catMove(${c.id},-1)" ${i==0?'disabled':''} aria-label="Upar">↑</button><button class="link" onclick="catMove(${c.id},1)" ${i==n-1?'disabled':''} aria-label="Neeche">↓</button><button class="sw" onclick="catSet(${c.id},'visible',${!c.visible})"><span class="tg ${c.visible?'on':''}"></span>${c.visible?'Dikh rahi':'Chhupi'}</button><button class="link" style="color:var(--bad)" onclick="catDel(${c.id})">Delete</button></div>`;
 const T={orders:()=>`<div class="cols">${col('Naye orders','new')}${col('Taiyar ho rahe','prep')}${col('Raste mein','way')}</div>`,
-menu:()=>CATS.map(c=>c[0]).concat([...new Set(S.menu.map(m=>m.category))].filter(c=>!CATS.some(x=>x[0]==c))).map(c=>{const l=S.menu.filter(m=>m.category==c);return l.length?`<div class="card"><h3 style="margin-bottom:4px">${emo(c)} ${esc(c)}</h3>${l.map(m=>`<div class="row ${m.available?'':'off'}"><div class="emo">${m.image_url?`<img src="${esc(m.image_url)}" alt="">`:emo(m.category)}</div><div class="grow"><b>${esc(m.name)}</b><div class="mute">${esc(m.description)} &middot; ${rs(m.price)}</div></div><button class="sw" onclick="tgl(${m.id})" aria-label="Maujood ya khatam"><span class="tg ${m.available?'on':''}"></span>${m.available?'Maujood':'Khatam'}</button><button class="link" onclick="edit(${m.id})">Edit</button><button class="link" style="color:var(--bad)" onclick="del(${m.id})">Delete</button></div>`).join('')}</div>`:''}).join(''),
+menu:()=>`<p class="hint">🔥 dabane se item customer ke "Hot items" mein aata hai. ⭐ dabane se "Khaas items" photo gallery mein. Edit mein offer aur photos set hoti hain.</p>`+(S.cats.map(c=>{const l=S.menu.filter(m=>m.category_id==c.id);return l.length?`<div class="card"><h3 style="margin-bottom:4px">${esc(c.emoji)} ${esc(c.name)}</h3>${l.map(mi).join('')}</div>`:''}).join('')||'<div class="empty">Pehle Sections tab mein category banayein.</div>'),
+cats:()=>`<p class="hint">Yahan se category ka naam, emoji aur tarteeb badlein. Jo category "Chhupi" ho wo customers ko nahi dikhti.</p><div class="card">${S.cats.map((c,i)=>catRow(c,i,S.cats.length)).join('')}<div class="row"><input id="ne" class="in s" style="width:60px;text-align:center;font-size:20px" placeholder="🍽️" maxlength="4" aria-label="Naya emoji"><input id="nn" class="in grow" placeholder="Nayi category ka naam" maxlength="40" aria-label="Nayi category ka naam"><button class="btn gold" onclick="catAdd()">+ Category</button></div></div>`,
+set:()=>{const s=S.set;return `<div class="card" style="max-width:520px"><h3>Customer app ka banner</h3><label for="s3" class="hint">Bara likha hua</label><input id="s3" class="in" maxlength="60" value="${esc(s.banner_title)}"><label for="s4" class="hint" style="margin-top:8px">Chhota likha hua</label><input id="s4" class="in" maxlength="60" value="${esc(s.banner_sub)}"><h3 style="margin-top:16px">Delivery</h3><label for="s1" class="hint">Delivery fee (Rs.)</label><input id="s1" class="in" type="number" min="0" value="${s.delivery_fee}"><label for="s2" class="hint" style="margin-top:8px">Building mein kitni floors hain</label><input id="s2" class="in" type="number" min="1" max="100" value="${s.floors}"><button class="btn gold w" style="margin-top:16px" onclick="saveSet()">Save karein</button></div>`},
 stats:()=>{const t0=new Date();t0.setHours(0,0,0,0);const d=S.orders.filter(o=>new Date(o.created_at)>=t0&&o.status!='cancelled'),by=p=>d.filter(o=>o.payment==p).reduce((a,o)=>a+o.total,0),cn={};
  d.forEach(o=>(o.order_items||[]).forEach(i=>cn[i.item_name]=(cn[i.item_name]||0)+i.qty));const top=Object.entries(cn).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?top[0][1]:1;
  return `<div class="stats"><div class="card"><b>${d.length}</b><span>Aaj ke orders</span></div><div class="card"><b>${rs(d.reduce((a,o)=>a+o.total,0))}</b><span>Kul bikri</span></div><div class="card"><b>${rs(by('Cash on Delivery'))}</b><span>Cash</span></div><div class="card"><b>${rs(by('Office account'))}</b><span>Office account</span></div></div><div class="card"><h3>Sab se zyada bikne wale items</h3>${top.map(t=>`<div class="br"><span style="width:150px">${esc(t[0])}</span><i style="width:${t[1]/mx*50}%"></i><b>${t[1]}</b></div>`).join('')||'<div class="empty">Abhi koi data nahi</div>'}</div><div class="card"><h3>Office accounts (mahine ke end par)</h3>${d.filter(o=>o.payment=='Office account').map(o=>`<div class="row"><div class="grow"><b>${esc(o.room)||'Office'}</b><div class="mute">Floor ${o.floor} &middot; ${esc(o.code)}</div></div><b>${rs(o.total)}</b></div>`).join('')||'<div class="empty">Koi baqaya nahi</div>'}</div>`}};
-const TITLE={orders:'Live orders',menu:'Menu manager',stats:'Aaj ka hisaab'};
+const TITLE={orders:'Live orders',menu:'Menu manager',cats:'Sections (categories)',set:'Settings',stats:'Aaj ka hisaab'};
 function draw(){const root=document.getElementById('root');
- if(!S.user){root.innerHTML=`<div class="login">${LOGO}<h1>Mithas Owner Panel</h1>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<input id="em" type="email" placeholder="Email" autocomplete="username" value="${esc(S.email||'')}"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="btn w" onclick="login()" ${S.busy?'disabled':''}>${S.busy?'Ruk jayein...':'Login karein'}</button></div>`;return}
+ if(!S.user){root.innerHTML=`<div class="login">${LOGO}<h1>Mithas Owner Panel</h1>${S.err?`<div class="err">${esc(S.err)}</div>`:''}<input id="em" type="email" placeholder="Email" autocomplete="username" value="${esc(S.email)}"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="btn w" onclick="login()" ${S.busy?'disabled':''}>${S.busy?'Ruk jayein...':'Login karein'}</button></div>`;return}
  const n=S.orders.filter(o=>o.status=='new').length;
- root.innerHTML=`<div class="shell"><nav><div class="logo">${LOGO}Mithas</div>${[['orders','Orders'],['menu','Menu'],['stats','Hisaab']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';draw()">${t[1]}${t[0]=='orders'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('')}<button onclick="logout()" style="margin-top:auto">Logout</button></nav>
- <main><div class="hd"><h1>${TITLE[S.tab]}</h1><div class="sp">${S.tab=='menu'?'<button class="btn gold" onclick="edit(0)">+ Naya item</button>':''}<button class="sw" onclick="toggleOpen()"><span class="tg ${S.open?'on':''}"></span>${S.open?'Cafe khula hai':'Cafe band hai'}</button></div></div>${S.open?'':'<div class="card closed">Cafe band hai. Customers naye order nahi de sakte.</div>'}${T[S.tab]()}</main></div>${S.modal?mdl():''}`}
-function mdl(){const m=S.modal;return `<div class="mask"><div class="mdl" role="dialog" aria-label="Item"><h2>${m.id?'Item edit karein':'Naya item'}</h2><label for="f1">Naam</label><input id="f1" value="${esc(m.name)}"><label for="f2">Category</label><select id="f2">${CATS.map(c=>c[0]).concat(CATS.some(c=>c[0]==m.category)?[]:[m.category]).map(c=>`<option ${c==m.category?'selected':''}>${esc(c)}</option>`).join('')}</select><label for="f3">Price (Rs.)</label><input id="f3" type="number" min="1" value="${m.price}"><label for="f4">Chhoti detail</label><input id="f4" value="${esc(m.description)}"><label for="f5">Photo (2 MB tak)</label><input id="f5" type="file" accept="image/jpeg,image/png,image/webp">${m.image_url?`<div class="emo" style="margin-top:8px"><img src="${esc(m.image_url)}" alt=""></div>`:''}<div class="acts"><button class="btn out" onclick="S.modal=null;draw()">Cancel</button><button class="btn" onclick="save()">Save karein</button></div></div></div>`}
+ root.innerHTML=`<div class="shell"><nav><div class="logo">${LOGO}Mithas</div>${[['orders','Orders'],['menu','Menu'],['cats','Sections'],['stats','Hisaab'],['set','Settings']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';draw()">${t[1]}${t[0]=='orders'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('')}<button onclick="logout()" style="margin-top:auto">Logout</button></nav>
+ <main><div class="hd"><h1>${TITLE[S.tab]}</h1><div class="sp">${S.tab=='menu'?'<button class="btn gold" onclick="edit(0)">+ Naya item</button>':''}<button class="sw" onclick="toggleOpen()"><span class="tg ${S.set.is_open?'on':''}"></span>${S.set.is_open?'Cafe khula hai':'Cafe band hai'}</button></div></div>${S.set.is_open?'':'<div class="card closed">Cafe band hai. Customers naye order nahi de sakte.</div>'}${T[S.tab]()}</main></div>${S.modal?mdl():''}`}
+function mdl(){const m=S.modal;return `<div class="mask"><div class="mdl" role="dialog" aria-label="Item"><h2>${m.id?'Item edit karein':'Naya item'}</h2>
+<label for="f1">Naam</label><input class="in" id="f1" value="${esc(m.name)}">
+<label for="f2">Kis section mein rakhna hai</label><select class="in" id="f2">${S.cats.map(c=>`<option value="${c.id}" ${c.id==m.category_id?'selected':''}>${esc(c.emoji)} ${esc(c.name)}</option>`).join('')}</select>
+<div class="two"><div><label for="f3">Price (Rs.)</label><input class="in" id="f3" type="number" min="1" value="${m.price}"></div><div><label for="f6">Offer price (Rs.)</label><input class="in" id="f6" type="number" min="1" placeholder="Khali = koi offer nahi" value="${m.offer_price??''}"></div></div>
+<label for="f7">Offer ka naam (jaise: Lunch offer)</label><input class="in" id="f7" maxlength="24" value="${esc(m.offer_label)}">
+<label for="f4">Chhoti detail</label><input class="in" id="f4" value="${esc(m.description)}">
+<label class="chk"><input type="checkbox" id="f8" ${m.is_hot?'checked':''}> 🔥 Hot item (customer ko "Hot items" mein dikhao)</label>
+<label class="chk"><input type="checkbox" id="f9" ${m.is_special?'checked':''}> ⭐ Khaas item (photo gallery mein dikhao)</label>
+<label for="f5">Photos (ek ya zyada, har ek 2 MB tak)</label><input class="in" id="f5" type="file" accept="image/jpeg,image/png,image/webp" multiple onchange="upl(this)">
+${m.images.length?`<div class="ph">${m.images.map((u,i)=>`<div><img src="${esc(u)}" alt="Photo ${i+1}"><button onclick="rem(${i})" aria-label="Photo hatayein">✕</button></div>`).join('')}</div><p class="hint" style="margin-top:6px">Pehli photo main photo hogi.</p>`:''}
+<div class="acts"><button class="btn out" onclick="S.modal=null;draw()">Cancel</button><button class="btn" onclick="save()">Save karein</button></div></div></div>`}
 draw();
 sb.auth.getSession().then(({data})=>{if(data.session)enter()});
 </script>
