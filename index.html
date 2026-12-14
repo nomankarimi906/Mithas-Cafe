@@ -54,6 +54,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outlin
 .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
 .car>div{flex:none;width:100%;height:280px;scroll-snap-align:center;background:var(--card);display:grid;place-items:center;font-size:90px}.car img{width:100%;height:100%;object-fit:cover}
 .dots{text-align:center;color:var(--mute);font-size:12px;margin-top:4px}.sheet .in{padding:14px 18px 0}.x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;text-align:center;z-index:6}
+.vc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.vc::-webkit-scrollbar{display:none}
+.vk{flex:none;width:80%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:center;background:var(--card);box-shadow:0 8px 22px rgba(122,31,61,.22)}
+.vb{position:absolute;inset:0;width:100%;height:100%;display:block}.vb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.18) contrast(1.04) brightness(1.03)}.vb .fb{width:100%;height:100%;display:grid;place-items:center;font-size:80px}
+.vk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,rgba(30,6,16,.82),rgba(30,6,16,0));pointer-events:none}
+.vo{position:absolute;left:0;right:0;bottom:0;padding:14px;z-index:1;color:#fff;pointer-events:none}.vo .vt b{display:block;font:800 21px/1.15 Fraunces,Georgia,serif;text-shadow:0 1px 6px rgba(0,0,0,.35)}.vo .vt span{display:block;font-size:13px;opacity:.9;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.vr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;pointer-events:auto;font-size:17px}.vr .old{color:#f3dfe6}.vr .qty b{color:#fff}.vk .add{background:var(--saffron);color:#3A1A00;padding:8px 20px;border-radius:12px;margin:0}.vk .qty{margin:0}
+.vk .tag{top:12px;left:12px;font-size:12px;padding:3px 10px}
+.vd{display:flex;justify-content:center;gap:6px;margin-top:6px}.vd i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}.vd i.on{width:20px;background:var(--saffron)}
 </style>
 </head>
 <body>
@@ -137,6 +145,9 @@ const row=m=>`<div class="item"><button class="emo" aria-label="${esc(m.name)} k
 function sheet(){const m=M.find(x=>x.id==C.detail);if(!m)return'';const im=(m.images&&m.images.length?m.images:(m.image_url?[m.image_url]:[]));
 return `<div class="mask" onclick="C.detail=null;draw(1)"><div class="sheet" role="dialog" aria-label="${esc(m.name)}" onclick="event.stopPropagation()"><div style="position:relative"><button class="x" aria-label="Band karein" onclick="C.detail=null;draw(1)">✕</button><div class="car">${im.length?im.map(u=>`<div><img src="${esc(u)}" alt="${esc(m.name)}"></div>`).join(''):`<div>${esc(emoOf(m))}</div>`}</div>${im.length>1?`<div class="dots">Mazeed photos ke liye swipe karein (${im.length})</div>`:''}</div>
 <div class="in"><h2>${esc(m.name)}</h2>${m.offer_price?`<span class="tag s">${esc(tag(m))}</span>`:''}<p class="mute" style="margin:6px 0 10px">${esc(m.description)}</p><div style="display:flex;justify-content:space-between;align-items:center;font-size:18px">${price(m)}${ctl(m.id)}</div>${cnt()?`<button class="btn gold" style="margin-top:14px" onclick="go('cart')">Cart: ${cnt()} items &nbsp; ${rs(sub())}</button>`:''}</div></div></div>`}
+const crvItems=()=>{const w=M.filter(m=>pic(m));return [...w.filter(m=>m.is_special),...w.filter(m=>!m.is_special&&m.is_hot),...w.filter(m=>!m.is_special&&!m.is_hot)].slice(0,8)};
+const crvSec=()=>{const L=crvItems();if(!L.length)return'';return `<div class="sec"><h3>😋 Aaj kis cheez ka dil hai?</h3><small>Dekhein aur chunein</small></div><div class="vc" id="vc">${L.map(m=>`<div class="vk">${m.offer_price?`<span class="tag">${esc(tag(m))}</span>`:''}<button class="vb" aria-label="${esc(m.name)} ki tafseel" onclick="C.detail=${m.id};draw(1)">${img(m)}</button><div class="vo"><div class="vt"><b>${esc(m.name)}</b><span>${esc(m.description)}</span></div><div class="vr"><span>${price(m)}</span>${ctl(m.id)}</div></div></div>`).join('')}</div>${L.length>1?`<div class="vd">${L.map((_,i)=>`<i class="${i==(C.vi||0)?'on':''}"></i>`).join('')}</div>`:''}`};
+C.vi=0;C.vt=0;
 const V={
 splash:()=>`<div class="splash">${LOGO(120,'#F2A71B','#7A1F3D')}<div class="fr">Mithas Cafe</div><p style="opacity:.85">Chai, khana aur meetha. Seedha aapki floor par.</p><button class="btn gold" onclick="(P.name&&phoneOk(P.phone)&&A())?go('home'):openSetup('home')">Shuru karein</button>${C.token?`<button class="btn out" style="max-width:300px" onclick="go('track')">Mera order dekhein</button>`:''}</div>`,
 setup:()=>`<div class="sc"><div class="brand">${LOGO(38,'#F2A71B','#7A1F3D')}<b>Mithas Cafe</b></div><h2>Aap ki details</h2><p class="mute">Ek dafa likhein. Agli dafa dobara likhne ki zarurat nahi.</p><div class="lbl">Aap ka naam</div><input class="inp" placeholder="Jaise: Ali Nawaz" maxlength="60" autocomplete="name" value="${esc(C.tn)}" oninput="C.tn=this.value"><div class="lbl">Mobile number</div><input class="inp" type="tel" inputmode="tel" placeholder="03XX XXXXXXX" autocomplete="tel" value="${esc(C.tp)}" oninput="C.tp=this.value"><p class="mute" style="font-size:13px">Rider ya cafe order ke liye isi number par rabta karega.</p>${C.err?`<div class="err">${esc(C.err)}</div>`:''}</div><div class="bar"><button class="btn" onclick="saveProfile()">Aage barhein</button></div>`,
@@ -147,6 +158,7 @@ ${f.type=='building'?`<div class="lbl">Floor</div><div class="floors">${[...Arra
 home:()=>{const q=C.q.trim().toLowerCase(),l=M.filter(m=>q?m.name.toLowerCase().includes(q):m.category_id==C.cat),hot=M.filter(m=>m.is_hot),sp=M.filter(m=>m.is_special);
 return `<div class="sc"><div class="brand">${LOGO(36,'#F2A71B','#7A1F3D')}<b>Mithas</b><button class="loc" onclick="C.back='home';go('addrs')">📍 ${esc(A()?A().label:'Address')} ▾</button></div>${OPEN?'':'<div class="closed">Cafe abhi band hai. Order nahi ho sakta.</div>'}${C.err?`<div class="err">${esc(C.err)} <button style="text-decoration:underline;color:#fff;font-weight:700" onclick="C.err='';load()">Dobara koshish</button></div>`:''}<input class="inp" placeholder="Biryani, chai, samosa..." value="${esc(C.q)}" oninput="C.q=this.value;draw(1)" aria-label="Search">
 ${q?'':`<div class="promo"><div><h3>${esc(BT)}</h3><small>${esc(BS)} &middot; Delivery ${rs(fee())}</small></div><i>🛵</i></div>
+${crvSec()}
 ${hot.length?`<div class="sec"><h3>🔥 Hot items</h3><small>Sab ki pasand</small></div><div class="hz">${hot.map(hotCard).join('')}</div>`:''}
 ${sp.length?`<div class="sec"><h3>⭐ Khaas items</h3><small>Photo dekhein, pasand aaye to order karein</small></div><div class="hz">${sp.map(spCard).join('')}</div>`:''}
 <div class="sec"><h3>Menu</h3></div>`}
@@ -160,9 +172,19 @@ track:()=>{const o=C.order;if(!o)return `<div class="sc"><h2>Order track karein<
 const st={new:0,prep:1,way:2,done:3}[o.status],N=['Order bhej diya','Cafe ne qubool kiya','Rider raste mein hai','Order pohnch gaya'],hint=['Cafe ke qubool karne ka intezar','Khana taiyar ho raha hai','Bas pohnchne wala hai',''][st];
 if(o.status==='cancelled')return `<div class="sc"><h2>Order cancel ho gaya</h2><p class="mute">${esc(o.code)}. Maazrat, cafe se rabta karein.</p></div><div class="bar"><button class="btn out" onclick="go('home')">Naya order</button></div>`;
 return `<div class="sc"><h2>${st==3?'Order pohnch gaya':'Order track karein'}</h2><p class="mute">${esc(o.code)} &middot; ${esc(o.address_label||'')} ${o.address_type=='other'?'':('Floor '+o.floor)} &middot; ${rs(o.total)}</p>${st==3?'<div style="text-align:center;padding:16px 0"><div style="font-size:60px">✅</div><b>Shukriya! Nosh farmayein.</b></div>':`<p style="margin-top:8px"><b>${hint}</b></p>`}<div style="margin:18px 0">${N.map((n,i)=>`<div class="st ${i<st||st==3?'done':i==st?'now':''}"><div class="dot">${i<st||st==3?'✓':''}</div><b>${n}</b></div>`).join('')}</div></div><div class="bar"><button class="btn out" onclick="go('home')">Naya order</button></div>`}};
-function draw(k){const a=document.getElementById('app'),y=k&&a.querySelector('.sc')?.scrollTop,hs=k?[...a.querySelectorAll('.hz')].map(e=>e.scrollLeft):[];
- a.innerHTML=V[C.screen]();const s=a.querySelector('.sc');if(s&&y)s.scrollTop=y;a.querySelectorAll('.hz').forEach((e,i)=>{if(hs[i])e.scrollLeft=hs[i]});
+function draw(k){const a=document.getElementById('app'),y=k&&a.querySelector('.sc')?.scrollTop,hs=k?[...a.querySelectorAll('.hz,.vc')].map(e=>e.scrollLeft):[];
+ a.innerHTML=V[C.screen]();const s=a.querySelector('.sc');if(s&&y)s.scrollTop=y;a.querySelectorAll('.hz,.vc').forEach((e,i)=>{if(hs[i])e.scrollLeft=hs[i]});
  const q=a.querySelector('input[aria-label=Search]');if(k&&C.q&&q&&!C.detail){q.focus();q.setSelectionRange(C.q.length,C.q.length)}}
+(function(){
+ const app=document.getElementById('app');
+ const stop=()=>{C.vt=Date.now()};
+ ['pointerdown','touchstart','wheel'].forEach(ev=>app.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.vc'))stop()},{passive:true}));
+ app.addEventListener('scroll',e=>{const v=e.target;if(!v.classList||!v.classList.contains('vc')||!v.firstElementChild)return;
+  const i=Math.round(v.scrollLeft/(v.firstElementChild.offsetWidth+12));if(i!==C.vi){C.vi=i;const d=v.parentNode.querySelectorAll('.vd i');d.forEach((x,k)=>x.classList.toggle('on',k==i))}},true);
+ const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!rm)setInterval(()=>{const v=document.getElementById('vc');if(!v||C.screen!=='home'||C.detail||C.q.trim())return;if(Date.now()-C.vt<6000)return;
+  const n=v.children.length;if(n<2)return;const w=v.firstElementChild.offsetWidth+12,i=((C.vi||0)+1)%n;v.scrollTo({left:i*w,behavior:'smooth'})},3500);
+})();
 draw();
 (async()=>{await load();await poll();if(C.token&&C.order&&!['done','cancelled'].includes(C.order.status)){C.screen='track';draw()}
 sb.channel('pub').on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},load).on('postgres_changes',{event:'*',schema:'public',table:'categories'},load).on('postgres_changes',{event:'*',schema:'public',table:'cafe_settings'},load).subscribe();
